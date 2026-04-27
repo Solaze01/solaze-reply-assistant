@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solaze Reply Assistant</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <span class="badge">AI Writing Tool</span>
+        <h1>Solaze Reply Assistant</h1>
+        <p>Turn rough messages into clear, polished replies in seconds.</p>
+    </div>
+
+    <form method="post" class="card">
+        <label>Your rough message</label>
+        <textarea name="message" rows="8" placeholder="Paste the exact message you want rewritten, e.g. 'I can’t come today, I’ll call later.'">{{ message }}</textarea>
+
+        <label>Reply tone</label>
+        <select name="tone">
+            <option value="professional" {% if tone == "professional" %}selected{% endif %}>Professional</option>
+            <option value="casual" {% if tone == "casual" %}selected{% endif %}>Casual</option>
+            <option value="friendly" {% if tone == "friendly" %}selected{% endif %}>Friendly</option>
+        </select>
+
+        <button id="submit-btn" type="submit">Generate Reply</button>
+    </form>
+
+    <div class="result-card">
+        <h3>Generated Reply</h3>
+
+        {% if reply %}
+            <p id="reply-box">{{ reply }}</p>
+            <button id="copy-btn" onclick="copyReply()">Copy Reply</button>
+        {% else %}
+            <p class="empty-state">Your polished reply will appear here.</p>
+        {% endif %}
+    </div>
+
+    <footer>
+        Built by Ezekiel, AI Automation Developer in training
+    </footer>
+
+</div>
+
+<script>
+function copyReply() {
+    const replyText = document.getElementById("reply-box").innerText;
+    navigator.clipboard.writeText(replyText);
+
+    const btn = document.getElementById("copy-btn");
+    btn.innerText = "Copied!";
+
+    setTimeout(() => {
+        btn.innerText = "Copy Reply";
+    }, 2000);
+}
+
+document.querySelector("form").addEventListener("submit", function() {
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    btn.innerText = "Generating...";
+});
+</script>
+
+</body>
+</html>
